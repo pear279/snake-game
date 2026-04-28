@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>贪吃蛇</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,20 +12,38 @@
     <div class="info">
       <span>得分: <strong id="score">0</strong></span>
       <span>等级: <strong id="level">1</strong></span>
+      <span>最高分: <strong id="highScore">0</strong></span>
     </div>
-    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas"></canvas>
+      <div id="pauseOverlay" class="pause-overlay hidden">
+        <span>⏸ 已暂停</span>
+        <p>按空格继续</p>
+      </div>
+    </div>
     <p class="hint">方向键或 WASD 控制 · 空格暂停</p>
+    <div class="touch-controls">
+      <button class="touch-btn" id="btnUp" aria-label="上">▲</button>
+      <div class="touch-row">
+        <button class="touch-btn" id="btnLeft" aria-label="左">◀</button>
+        <button class="touch-btn" id="btnDown" aria-label="下">▼</button>
+        <button class="touch-btn" id="btnRight" aria-label="右">▶</button>
+      </div>
+    </div>
     <div id="gameOver" class="overlay hidden">
       <div class="message">
         <h2>游戏结束</h2>
         <p>得分: <span id="finalScore">0</span></p>
+        <p>最高分: <span id="finalHighScore">0</span></p>
+        <p id="newRecord" class="new-record hidden">🎉 新纪录！</p>
         <button id="restartBtn">再来一局</button>
       </div>
     </div>
     <div id="startOverlay" class="overlay">
       <div class="message">
         <h2>贪吃蛇</h2>
-        <p>按任意键开始</p>
+        <p>按任意键或点击开始</p>
+        <p class="hint-small">方向键 / WASD 控制 · 空格暂停</p>
       </div>
     </div>
   </div>
